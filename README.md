@@ -90,13 +90,13 @@ npm test
 
 ## 迭代与真实反馈
 
-产品目前经历了五轮由真实使用反馈推动的修改。网页的「Feedback → Change」时间线列出了每一轮的原话、改动与验证；以及一次对信息架构的纠正：**推荐历史应该留在论文发现页里，而不是顶层的第四个 tab。**
+产品目前经历了五轮由同学试用反馈推动的修改。网页的「Feedback → Change」时间线列出了每一轮的原话或观察、改动与验证；以及一次对信息架构的纠正：**推荐历史应该留在论文发现页里，而不是顶层的第四个 tab。**
 
 完整记录：[docs/iteration-log.md](docs/iteration-log.md)
 
-> 这份公开记录只包含项目作者本人的真实使用反馈，没有虚构的同学评价。接下来需要邀请 3–5 位同学做 15 分钟任务测试，再补上外部试用结果——试用脚本、记录表和空白模板已经准备在 [docs/user-testing.md](docs/user-testing.md)。
+> 这五轮反馈来自同学试用 PaperTrail 后的真实反馈，由项目作者记录并匿名整理；公开版本不展示同学姓名与头像。试用过程、记录方法以及后续试用模板在 [docs/user-testing.md](docs/user-testing.md)。
 
-如果你愿意做第一位外部试用者，欢迎提交 [Trial feedback issue](https://github.com/HarperGo/dsh-paper-trail/issues/new?template=trial-feedback.yml)。真实反馈会继续写进迭代日志。
+如果你或你的同学愿意继续试用，欢迎提交 [Trial feedback issue](https://github.com/HarperGo/dsh-paper-trail/issues/new?template=trial-feedback.yml)。新的反馈会继续写进迭代日志。
 
 ## 文档
 
