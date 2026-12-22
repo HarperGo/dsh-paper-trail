@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.2.0 — 2026-12-22
+
+Reviewed by a friend after 0.1.0: sharper recommendation motive, seed-paper neighbours, a relationship network, and a cloudy roadmap.
+
+### Added
+
+- **Seed → two nearest works**: `paper_discover` mode `seed` accepts 1–3 papers (arXiv link, ID or full title). It finds the two closest neighbours per seed with explainable lexical terms, shared authors and a clear "clue, not verdict" caveat. Multi-seed runs also compare the seeds with each other, including shared-author hints.
+- **Paper relationship network**: the research map now shows a force-directed SVG network of the topic library. Nodes are colored by reading status; edges distinguish user-confirmed relations, shared research questions and a bounded lexical-neighbour clue. Clicking a node opens the reading page. The textual relationship tree remains under a disclosure.
+- **Cloud and platform notes**: a written architecture for portable export/import, user-chosen cloud folders, provider sync adapters, and macOS/Windows/Linux compatibility boundaries (implementation of provider sync is intentionally deferred).
+- **Friend-review iteration log**: the extra product review and the changes that followed are recorded in the iteration log.
+
+### Changed
+
+- Homepage and README now lead with the recommendation problem: "what should I read next?"
+- The demo recording and screenshots were refreshed for the new recommendation wording and network view.
+- `paper_map` and the workbench map response include a `network` payload.
+- Added `d3-force` for deterministic graph layout.
+
+### Verification
+
+- 21 automated tests: seed matching/evidence, network construction, seed-mode recommendation run, plus the previous UI and data tests.
+- Browser checks on macOS: seed recommendation view, shared-author evidence, network rendering and node → reader navigation.
+
 ## 0.1.0 — 2026-12-22
 
 First shareable version of PaperTrail for DeepSeek Harness.

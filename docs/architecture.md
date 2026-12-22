@@ -39,6 +39,17 @@ The three groups, quotas and the reasons attached to them are the main product c
 - `explore` takes recent Daily Papers with lower lexical overlap against the topic query and reading history, then prefers community upvotes as a tie breaker.
 - Presets are `focused` (8:1:1), `balanced` (6:3:1) and `explore` (4:3:3), plus custom integer weights. Quotas are split by weight.
 
+### Seed papers
+
+`paper_discover` also has a `seed` mode without the channel quotas:
+
+1. Resolve 1–3 inputs to arXiv papers. A link or ID goes through the arXiv `id_list` endpoint; a title is searched and must match the title before it is accepted.
+2. For each seed, search arXiv with its strongest title terms and rank the result set with `comparePapers`.
+3. Keep the two highest-scoring neighbours per seed. The evidence is lexical overlap between title/abstract terms, plus shared authors and a title-overlap bonus. The UI shows the shared terms and authors; it never labels the score as a citation or semantic verdict.
+4. If more than one seed was provided, run the same comparison between each pair of seeds. Shared authors are displayed as a *possible* same-group signal, not proof.
+
+Seed runs are stored in `discovery_runs` with `mode='seed'`, so they behave like other recommendation snapshots in history.
+
 ## Persistence and recovery
 
 - Every `paper_discover` call records a `discovery_runs` snapshot: query, mix, weights, timestamp, grouped papers.
@@ -52,7 +63,7 @@ The three groups, quotas and the reasons attached to them are the main product c
 - Saving a note calls `paper_note`, which connects the paper to the topic as `read`. The note is shown in both the reading view and the library-backed map.
 - `paper_relations` stores `(topic_id, from_paper_id, to_paper_id, relation, created_at)` with six relationship labels. Links are created manually in the reading view and are always directional: earlier paper → later paper.
 - Both endpoints must already be attached to the same topic. Self-links and cross-topic links are rejected.
-- The research map keeps the question-centered evidence list and adds a relationship tree. A cycle to an ancestor is shown as a “loop link” instead of recursing forever.
+- The research map keeps the question-centered evidence list and adds a paper relationship network. Explicit paper relations are solid; shared research questions and a bounded lexical-neighbour graph are different dashed/dotted styles. Nodes are coloured by reading status and can open the reading page. A text version of the old tree remains in a disclosure.
 
 ## Current limits
 
@@ -60,3 +71,7 @@ The three groups, quotas and the reasons attached to them are the main product c
 - Relationships are not inferred automatically. This is deliberate: a graph that looks authoritative but is based on guesswork is worse than no graph.
 - Research questions are user-maintained; the map does not generate or verify academic claims.
 - arXiv and Hugging Face metadata can change or be incomplete.
+
+## Platforms and cloud
+
+The current data path is built from `os.homedir()` and `path.join()` and can be overridden by `PAPER_TRAIL_HOME`. macOS is the tested platform in this repository; Windows/Linux are not yet tested. Cloud sync is deliberately not a raw SQLite-in-a-synced-folder feature. See [cloud-and-platform.md](cloud-and-platform.md) for the portable-export path, safeguards and the future provider-adapter model.

@@ -1,5 +1,6 @@
 import { createElement as h, useEffect, useState } from 'react'
 import { PAPER_TRAIL_CSS } from './styles.js'
+import { layoutPaperNetwork, wrapNetworkLabel } from './network-layout.js'
 
 export const inject = ['slots', 'layout', 'sessions', 'remote', 'remote.commands']
 export const name = 'dsh-paper-trail'
@@ -13,7 +14,7 @@ const mixes = {
 }
 const statusLabels = { suggested: '待选择', reading: '在读', read: '已读', seed: '种子', saved: '已收藏', skipped: '跳过' }
 const statusActions = ['reading', 'read', 'seed', 'skipped']
-const groupLabels = { topic: '课题相关', trending: '社区热门', explore: '意外探索' }
+const groupLabels = { topic: '课题相关', trending: '社区热门', explore: '意外探索', seed: '种子相近' }
 const questionLabels = { open: '待解决', in_progress: '进行中', resolved: '已解决' }
 const noteKindLabels = { thought: '想法', question: '问题', summary: '总结', limitation: '局限' }
 const relationLabels = {
@@ -126,6 +127,98 @@ function buildRelationForest(papers, relations) {
     if (!covered.has(id)) roots.push(makeNode(id, null, new Set()))
   }
   return roots
+}
+
+const networkStatusColors = {
+  suggested: '#94a39a',
+  reading: '#d69a3d',
+  read: '#6c8e25',
+  seed: '#8e75c8',
+  saved: '#4a8e9c',
+  skipped: '#8e827b',
+}
+
+function PaperNetwork({ network, papers, onOpen }) {
+  const layout = layoutPaperNetwork(network)
+  if (!layout.nodes.length) return h('p', { className: 'pt-hint' }, '当前课题还没有可以画进关系网的论文。')
+
+  const nodesById = new Map(layout.nodes.map(node => [node.id, node]))
+  const paperById = new Map((papers || []).map(paper => [paper.id, paper]))
+  const links = layout.links.map((link, index) => {
+    const source = nodesById.get(link.source)
+    const target = nodesById.get(link.target)
+    if (!source || !target) return null
+    return h('line', {
+      key: `net-link-${index}`,
+      className: `pt-net-edge pt-net-edge-${link.kind}`,
+      x1: source.x,
+      y1: source.y,
+      x2: target.x,
+      y2: target.y,
+    })
+  })
+  const presentStatuses = [...new Set(layout.nodes.map(node => node.status).filter(Boolean))]
+  const edgeKinds = new Set(layout.links.map(link => link.kind))
+
+  return h('div', { className: 'pt-network-view' },
+    h('svg', {
+      className: 'pt-network-svg',
+      viewBox: `0 0 ${layout.width} ${layout.height}`,
+      role: 'img',
+      'aria-label': '论文关系网络：圆点代表论文，线代表人工关系、共同研究问题或文本相近线索。点击节点可以打开论文阅读页。',
+    },
+    h('defs', null,
+      h('pattern', { id: 'ptNetDots', width: 22, height: 22, patternUnits: 'userSpaceOnUse' },
+        h('circle', { cx: 1, cy: 1, r: 1, fill: 'rgba(31, 49, 27, 0.13)' }))),
+    h('rect', { width: layout.width, height: layout.height, fill: 'url(#ptNetDots)' }),
+    h('g', { className: 'pt-net-links' }, ...links),
+    h('g', { className: 'pt-net-nodes' },
+      ...layout.nodes.map(node => {
+        const paper = paperById.get(node.id) || { id: node.id, title: node.title }
+        const lines = wrapNetworkLabel(node.title)
+        const color = networkStatusColors[node.status] || '#94a39a'
+        return h('g', {
+          key: `net-node-${node.id}`,
+          className: 'pt-net-node',
+          transform: `translate(${node.x} ${node.y})`,
+          role: 'button',
+          tabIndex: 0,
+          'aria-label': `${node.title}（${statusLabels[node.status] || node.status || '论文'}）`,
+          onClick: () => onOpen(paper),
+          onKeyDown: e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault()
+              onOpen(paper)
+            }
+          },
+        },
+        h('title', null, `${node.title} · ${statusLabels[node.status] || node.status || '论文'} · ${node.degree} 条连接`),
+        h('circle', {
+          className: 'pt-net-halo',
+          r: node.radius + 5,
+          fill: color,
+        }),
+        h('circle', {
+          className: 'pt-net-dot',
+          r: node.radius,
+          fill: color,
+        }),
+        h('text', { className: 'pt-net-label', textAnchor: 'middle', y: node.radius + 15 },
+          ...lines.map((line, index) => h('tspan', { key: index, x: 0, dy: index ? 11 : 0 }, line))))
+      })),
+    ),
+    h('div', { className: 'pt-net-legend' },
+      h('span', { className: 'pt-net-legend-caption' }, '节点颜色 = 阅读状态'),
+      ...presentStatuses.map(status => h('span', { key: status, className: 'pt-net-legend-item' },
+        h('i', { style: { background: networkStatusColors[status] || '#94a39a' } }),
+        statusLabels[status] || status)),
+      h('span', { className: 'pt-net-legend-caption pt-net-legend-lines' }, '线条'),
+      edgeKinds.has('relation') ? h('span', { className: 'pt-net-legend-item' }, h('i', { className: 'pt-net-legend-line is-relation' }), '你确认的关系') : null,
+      edgeKinds.has('question') ? h('span', { className: 'pt-net-legend-item' }, h('i', { className: 'pt-net-legend-line is-question' }), '共同研究问题') : null,
+      edgeKinds.has('similarity') ? h('span', { className: 'pt-net-legend-item' }, h('i', { className: 'pt-net-legend-line is-similarity' }), '文本相近线索') : null,
+    ),
+    h('p', { className: 'pt-hint pt-net-footnote' },
+      '连线有两种：你确认的论文关系和共同研究问题；浅色虚线是按标题 / 摘要词面找出的相近线索，只用于探索，不是学术结论。点击节点可进入阅读页。'))
 }
 
 function PaperTrailPanel({ callUi }) {
@@ -341,6 +434,31 @@ function PaperTrailPanel({ callUi }) {
         setHistoryData(history.runs || [])
       } catch {}
       setNotice(`已刷新：本次返回 ${total} 篇论文。`)
+      scrollToResults()
+    })
+  }
+
+  function findSeedRecommendations() {
+    const refs = description.split(/\r?\n/).map(value => value.trim()).filter(Boolean)
+    if (!refs.length) {
+      setError('请先在上方填入 1–3 篇种子论文（arXiv 链接、ID 或完整标题），再点「种子相近 2 篇」。')
+      return
+    }
+    if (refs.length > 3) {
+      setError('一次最多选 3 篇种子论文，请删掉多余的几行。')
+      return
+    }
+    void withBusy('正在从种子论文寻找相近工作…', async () => {
+      const current = await findTopicForAction()
+      const result = await callUi({ op: 'seed.discover', topic_id: current.id, seeds: refs })
+      setDiscoverResult(result)
+      setTab(0)
+      try {
+        const history = await callUi({ op: 'history.list', topic_id: current.id })
+        setHistoryData(history.runs || [])
+      } catch {}
+      const total = result.groups.reduce((count, group) => count + (group.papers?.length || 0), 0)
+      setNotice(`已从种子论文找到 ${total} 篇相近工作。`)
       scrollToResults()
     })
   }
@@ -562,13 +680,28 @@ function PaperTrailPanel({ callUi }) {
       ? h('textarea', { className: 'pt-textarea', value, onChange: e => onChange(e.target.value), placeholder, rows: 3 })
       : h('input', { className: 'pt-input', value, onChange: e => onChange(e.target.value), placeholder }))
 
-  const paperCard = paperRow => h('article', { className: 'pt-paper', key: paperRow.id },
+  const paperCard = paperRow => h('article', {
+    className: 'pt-paper' + (paperRow.similarity ? ' pt-seed-paper' : ''),
+    key: paperRow.seed_id ? `${paperRow.seed_id}::${paperRow.id}` : paperRow.id,
+  },
     h('div', { className: 'pt-paper-top' },
       h('button', { type: 'button', className: 'pt-paper-title pt-title-button', onClick: () => openReader(paperRow) }, paperRow.title),
       h('span', { className: 'pt-paper-meta' }, [paperRow.year, sourceLabel(paperRow.source)].filter(Boolean).join(' · '))),
     h('p', { className: 'pt-paper-authors' }, authorLine(paperRow.authors)),
     h('p', { className: 'pt-paper-reason' },
       h('span', { className: 'pt-paper-label' }, '推荐原因'), paperRow.reason || '相关推荐'),
+    paperRow.similarity ? h('div', { className: 'pt-seed-evidence' },
+      h('div', { className: 'pt-seed-evidence-head' },
+        h('span', { className: 'pt-paper-label' }, '相似点'),
+        h('span', { className: 'pt-chip' }, `词面线索 ${paperRow.similarity.shared_terms.length} 个`),
+        paperRow.similarity.shared_authors.length ? h('span', { className: 'pt-chip' }, '共享作者') : null),
+      paperRow.similarity.shared_terms.length
+        ? h('p', { className: 'pt-seed-terms' }, paperRow.similarity.shared_terms.slice(0, 6).join(' · '))
+        : h('p', { className: 'pt-hint' }, '标题与摘要没有明显共同关键词，本次主要按 arXiv 检索相关性排序。'),
+      paperRow.similarity.shared_authors.length
+        ? h('p', { className: 'pt-seed-authors' }, `共享作者：${paperRow.similarity.shared_authors.join('、')}。可能是同一课题组，或一组工作的不同分支。`)
+        : null,
+      h('p', { className: 'pt-hint' }, `依据：${paperRow.similarity.basis}。`)) : null,
     h('p', { className: 'pt-paper-diff' },
       h('span', { className: 'pt-paper-label' }, '个人记录'),
       paperRow.already_in_library
@@ -586,7 +719,42 @@ function PaperTrailPanel({ callUi }) {
       button('阅读与笔记', () => openReader(paperRow), false, true),
       h('a', { className: 'pt-paper-open', href: paperRow.url || undefined, target: '_blank', rel: 'noreferrer' }, '打开原文')))
 
-  const discoveryView = discoverResult
+  const seedView = discoverResult && discoverResult.mode === 'seed'
+    ? h('section', { className: 'pt-card pt-results pt-seed-results' },
+      h('div', { className: 'pt-section-head' },
+        h('h2', { className: 'pt-section-title' }, '种子论文推荐'),
+        h('p', { className: 'pt-section-desc' },
+          `${(discoverResult.seeds || []).length} 篇种子 · 每篇最相近 2 篇 · 按标题/摘要词面重合 + 作者重合排序`)),
+      ...(discoverResult.warnings || []).map((warning, index) => h('div', {
+        className: 'pt-notice',
+        key: `seed-warning-${index}`,
+      }, warning)),
+      (discoverResult.seed_relations || []).length
+        ? h('section', { className: 'pt-seed-relations' },
+          h('h3', { className: 'pt-result-group-title' }, '种子论文之间可能的联系'),
+          h('p', { className: 'pt-hint' }, '共享作者和共同词只是可核对的线索；是否属于同一课题组或分支，还需要看原文。'),
+          ...discoverResult.seed_relations.map((rel, index) => h('div', {
+            className: 'pt-seed-relation',
+            key: `seed-relation-${index}`,
+          },
+          h('p', { className: 'pt-seed-relation-title' }, `${rel.a_title} ↔ ${rel.b_title}`),
+          rel.shared_terms?.length ? h('p', { className: 'pt-seed-relation-line' }, `共同关键词：${rel.shared_terms.slice(0, 6).join(' · ')}`) : null,
+          rel.shared_authors?.length ? h('p', { className: 'pt-seed-relation-line' }, `共享作者：${rel.shared_authors.join('、')}。可能是同一课题组的不同分支。`) : null,
+          h('p', { className: 'pt-hint' }, rel.basis))))
+        : null,
+      ...(discoverResult.seeds || []).map(seed => {
+        const rows = (discoverResult.groups || []).flatMap(group => group.papers || []).filter(paper => paper.seed_id === seed.id)
+        return h('section', { className: 'pt-result-group', key: `seed-group-${seed.id}` },
+          h('div', { className: 'pt-result-group-head' },
+            h('h3', { className: 'pt-result-group-title' }, `种子 · ${seed.title}`),
+            h('span', { className: 'pt-count' }, `${rows.length} 篇最相近`)),
+          h('p', { className: 'pt-hint' }, `${seed.year || '—'} · ${authorLine(seed.authors)}`),
+          ...rows.map(paperCard))
+      }),
+      h('p', { className: 'pt-hint' }, '「最相近」是当前候选里的排序，不是引用关系或学术结论。'))
+    : null
+
+  const genericDiscoveryView = discoverResult
     ? h('section', { className: 'pt-card pt-results' },
       h('div', { className: 'pt-section-head' },
         h('h2', { className: 'pt-section-title' }, '发现结果'),
@@ -600,6 +768,9 @@ function PaperTrailPanel({ callUi }) {
         !group.error && !(group.papers || []).length ? h('p', { className: 'pt-hint' }, '这个来源本次没有返回论文。') : null,
         ...(group.papers || []).map(paperCard))),
       h('p', { className: 'pt-hint' }, '「推荐原因」来自当前来源与课题设定；阅读状态会直接写回当前课题。'))
+    : null
+  const discoveryView = discoverResult
+    ? (discoverResult.mode === 'seed' ? seedView : genericDiscoveryView)
     : h('div', { className: 'pt-empty' }, '点击上方任一发现按钮后，论文推荐会直接显示在这里。')
 
   const libraryView = libraryData
@@ -657,14 +828,18 @@ function PaperTrailPanel({ callUi }) {
       h('div', { className: 'pt-section-head' },
         h('h2', { className: 'pt-section-title' }, '研究脉络'),
         h('p', { className: 'pt-section-desc' }, `${mapData.topic.name} · ${mapData.questions.length} 个研究问题`)),
-      h('div', { className: 'pt-relation-tree-block' },
+      h('div', { className: 'pt-network-block' },
         h('div', { className: 'pt-section-head' },
-          h('h3', { className: 'pt-result-group-title' }, '论文关系树'),
-          h('p', { className: 'pt-section-desc' }, '按「已有文献 → 后续文献」显示阅读时建立的关联。')),
-        relationForest.length
-          ? h('ul', { className: 'pt-tree-root' },
-            ...relationForest.map((node, index) => renderRelationNode(node, String(index))))
-          : h('p', { className: 'pt-hint' }, '还没有论文关联。打开论文阅读页，可以把这篇论文和已有文献关联起来。')),
+          h('h3', { className: 'pt-result-group-title' }, '论文关系网'),
+          h('p', { className: 'pt-section-desc' }, '把已确认的论文关系、共同研究问题和文本相近线索放在一张图里。')),
+        h(PaperNetwork, { network: mapData.network, papers: mapData.papers, onOpen: openReader }),
+        h('details', { className: 'pt-tree-details' },
+          h('summary', null, `文字版关系树${mapData.relations?.length ? ` · ${mapData.relations.length} 条已确认关系` : ''}`),
+          h('div', { className: 'pt-relation-tree-block' },
+            relationForest.length
+              ? h('ul', { className: 'pt-tree-root' },
+                ...relationForest.map((node, index) => renderRelationNode(node, String(index))))
+              : h('p', { className: 'pt-hint' }, '还没有论文关联。打开论文阅读页，可以把这篇论文和已有文献关联起来。')))),
       h('hr', { className: 'pt-divider' }),
       mapData.questions.length
         ? h('div', { className: 'pt-question-list' },
@@ -705,7 +880,7 @@ function PaperTrailPanel({ callUi }) {
             run.reconstructed ? h('span', { className: 'pt-chip' }, '从本地历史恢复') : null),
           h('p', { className: 'pt-history-summary' },
             `${run.total} 篇 · ${run.groups.map(group => `${groupLabels[group.source] || group.source} ${group.count}`).join(' / ')}`),
-          run.query ? h('p', { className: 'pt-hint' }, `研究描述：${run.query}`) : null),
+          run.query ? h('p', { className: 'pt-hint' }, `${run.mode === 'seed' ? '种子论文' : '研究描述'}：${run.query}`) : null),
         button('查看全部', () => openHistoryRun(run.id), false, true))))
     : null
   const historyView = h('section', { className: 'pt-card' },
@@ -806,8 +981,8 @@ function PaperTrailPanel({ callUi }) {
       h('div', { className: 'pt-section-head' },
         h('h2', { className: 'pt-section-title' }, '发现论文'),
         h('p', { className: 'pt-section-desc' }, '按课题相关、社区热门与探索三个方向推荐，结果会直接显示在下方。')),
-      field('研究描述或种子论文', description, setDescription, '写研究目标、关键词，或粘贴论文标题 / arXiv ID', true),
-      h('p', { className: 'pt-hint' }, '可留空，直接按当前课题的设定进行发现。'),
+      field('研究描述 / 种子论文', description, setDescription, '写研究目标、关键词；或粘贴 1–3 篇种子论文，每行一条（arXiv 链接、ID 或完整标题）', true),
+      h('p', { className: 'pt-hint' }, '普通三路发现可留空。找种子相近时，在输入框里放 1–3 篇论文，每行一篇。'),
       h('div', { className: 'pt-ratio' },
         h('div', { className: 'pt-ratio-head' },
           h('label', { htmlFor: 'pt-mix', className: 'pt-field-label' }, '推荐配比'),
@@ -836,6 +1011,7 @@ function PaperTrailPanel({ callUi }) {
             })))) : null),
       h('div', { className: 'pt-actions' },
         button('三路发现 10 篇', () => discover('all'), true),
+        button('种子相近 2 篇', findSeedRecommendations),
         button('只看课题相关', () => discover('topic')),
         button('社区热门', () => discover('trending')),
         button('意外探索', () => discover('explore')))),

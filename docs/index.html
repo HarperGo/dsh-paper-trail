@@ -61,13 +61,13 @@
           <h1><span class="hero-line">让每一次推荐，</span><span class="hero-line">都成为下一次</span><span class="hero-line">阅读的<span class="accent">起点。</span></span></h1>
           <p class="lede">PaperTrail 是一个 DeepSeek Harness 原生插件，先解决科研阅读里最靠前的问题——<strong class="lede-strong">下一篇该读哪篇</strong>：课题相关、社区热门、意外探索三路按比例推荐，来源和理由都摆在你面前；读完之后，再把收获、历史和论文关联留下来。</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#demo">看 24 秒演示 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-primary" href="#demo">看 30 秒演示 <span aria-hidden="true">↓</span></a>
             <a class="btn btn-ghost" href="https://github.com/HarperGo/dsh-paper-trail" target="_blank" rel="noreferrer">在 GitHub 看源码 <span aria-hidden="true">↗</span></a>
           </div>
           <dl class="hero-stats">
             <div><dt>原生插件</dt><dd>8 <small>Agent tools</small></dd></div>
             <div><dt>推荐路径</dt><dd>3 <small>条可调比例</small></dd></div>
-            <div><dt>回归测试</dt><dd>17 <small>passing</small></dd></div>
+            <div><dt>回归测试</dt><dd>21 <small>passing</small></dd></div>
             <div><dt>数据位置</dt><dd>Local <small>SQLite</small></dd></div>
           </dl>
         </div>
@@ -172,22 +172,22 @@
       <div class="section-inner">
         <div class="section-heading reveal">
           <p class="kicker">03 / SEE IT MOVE</p>
-          <h2>24 秒，<br>看一轮推荐怎么走完。</h2>
+          <h2>30 秒，<br>看一轮推荐怎么走完。</h2>
           <p class="section-lede">先看三路配比和推荐理由，再点进论文、写下收获、建立关联。录屏为真实运行界面，使用示例数据。</p>
         </div>
         <figure class="demo-frame reveal">
           <div class="demo-bar">
             <span class="demo-dot"></span>
             <span>PaperTrail · product walkthrough</span>
-            <span class="demo-time">00:24</span>
+            <span class="demo-time">00:27</span>
           </div>
-          <video autoplay muted loop playsinline controls preload="metadata" poster="./assets/demo-poster.jpg" aria-label="PaperTrail 24 秒产品演示">
+          <video autoplay muted loop playsinline controls preload="metadata" poster="./assets/demo-poster.jpg" aria-label="PaperTrail 约 30 秒产品演示">
             <source src="./assets/demo.mp4" type="video/mp4">
             你的浏览器不支持视频播放。请<a href="./assets/demo.mp4">下载 MP4</a>。
           </video>
         </figure>
         <div class="demo-under">
-          <p><span class="legend-dot"></span> 推荐 → 阅读 → 保存收获 → 建立关联 → 关系树</p>
+          <p><span class="legend-dot"></span> 推荐 → 阅读 → 保存收获 → 建立关联 → 关系网</p>
           <p class="muted">静音自动循环 · <a href="./assets/demo.gif">GIF 版本</a> · <a href="./assets/demo.mp4">下载 MP4</a></p>
         </div>
       </div>
@@ -245,6 +245,23 @@
             </div>
           </article>
 
+          <article class="feature-card feature-wide reveal">
+            <div class="feature-copy">
+              <p class="feature-label">SEED → NEIGHBORS</p>
+              <h3>不只「给我推荐」，<br>也听我说从哪篇开始。</h3>
+              <p>贴 1–3 篇种子论文（arXiv 链接、ID 或完整标题），自动找每篇最相近的 2 篇。共同关键词和共享作者逐条展示；多篇种子之间，还会检查是否可能是同一课题组的不同分支。</p>
+              <ul class="chips">
+                <li>1–3 篇种子</li>
+                <li>每篇 2 篇相近</li>
+                <li>词面线索可核对</li>
+                <li>共享作者 → 同组线索</li>
+              </ul>
+            </div>
+            <div class="feature-shot">
+              <img src="./assets/seed.png" alt="种子论文推荐：从 ReAct 和 Tree of Thoughts 两篇种子出发，分别给出最相近的两篇，并展示共同关键词、共享作者和相似依据" loading="lazy" width="1440" height="1000">
+            </div>
+          </article>
+
           <article class="feature-card feature-half reveal">
             <div class="feature-copy">
               <p class="feature-label">READ &amp; REMEMBER</p>
@@ -258,12 +275,12 @@
 
           <article class="feature-card feature-half reveal" data-delay="80">
             <div class="feature-copy">
-              <p class="feature-label">CONNECT</p>
+              <p class="feature-label">CONNECT → NETWORK</p>
               <h3>读完以后，<br>和之前的论文握个手。</h3>
-              <p>从已有文献中选择一篇，用「基于 / 扩展 / 对比 / 相关 / 应用 / 背景」标记关系。研究脉络把它画成关系树，节点还能点回阅读页。</p>
+              <p>从已有文献中选择一篇，用「基于 / 扩展 / 对比 / 相关 / 应用 / 背景」标记关系。研究脉络把所有论文画成一张关系网：你确认的关系、共同研究问题和词面相近线索用不同线型区分；节点可点回阅读页。</p>
             </div>
             <div class="feature-shot">
-              <img src="./assets/research-map.png" alt="研究脉络页：研究问题、论文关系树、文献与笔记" loading="lazy" width="1440" height="1000">
+              <img src="./assets/research-map.png" alt="研究脉络页：可交互的论文关系网络、按阅读状态着色的节点、研究问题与笔记" loading="lazy" width="1440" height="1000">
             </div>
           </article>
 
@@ -304,7 +321,7 @@
               <li><span>02</span>推荐 → 留得住</li>
               <li><span>03</span>历史 → 回到发现</li>
               <li><span>04</span>阅读 → 进入文献库</li>
-              <li><span>05</span>文献 → 连成关系树</li>
+              <li><span>05</span>文献 → 连成关系网</li>
             </ul>
             <a class="text-link" href="https://github.com/HarperGo/dsh-paper-trail/blob/main/docs/iteration-log.md" target="_blank" rel="noreferrer">完整迭代日志 <span aria-hidden="true">↗</span></a>
           </aside>
@@ -343,7 +360,7 @@
               <h3>读了这么多，它们之间是什么关系？</h3>
               <p class="feedback-quote">“能不能在前面读文献的时候加入跟之前的文献的关联？然后在脉络的这一边就可以体现成一种图或者树的形式。”</p>
               <p>阅读页加入 6 种手动关系；研究方向以树形展开。关系不会由模型自动推断，只有用户确认过的连接才会出现在脉络里。</p>
-              <p class="timeline-edge"><span>验证</span> 17 项自动化测试，包含跨课题与自关联校验</p>
+              <p class="timeline-edge"><span>验证</span> 21 项自动化测试，包含跨课题与自关联校验</p>
             </li>
           </ol>
         </div>
@@ -352,6 +369,11 @@
           <span class="note-icon" aria-hidden="true">i</span>
           <p><strong>记录来源</strong>：以上五轮均来自 5 位同学试用 PaperTrail 后的真实反馈，由项目作者记录并匿名整理；公开版本不展示同学姓名与头像。后续反馈会按同样的「反馈 → 改动 → 验证」格式继续补入。</p>
           <a href="https://github.com/HarperGo/dsh-paper-trail/blob/main/docs/user-testing.md" target="_blank" rel="noreferrer">试用记录与方法 ↗</a>
+        </div>
+        <div class="iteration-note reveal">
+          <span class="note-icon" aria-hidden="true">↗</span>
+          <p><strong>朋友的产品评审</strong>：0.2.0 的种子论文推荐、论文关系网，以及动机与亮点的重写，来自一位朋友在 12 月 22 日提出的四条建议；也补上了云端与跨平台的设计边界。</p>
+          <a href="https://github.com/HarperGo/dsh-paper-trail/blob/main/docs/iteration-log.md" target="_blank" rel="noreferrer">评审记录 ↗</a>
         </div>
       </div>
     </section>
@@ -408,10 +430,43 @@
           </div>
         </div>
         <div class="metric-strip reveal">
-          <div><strong>17</strong><span>tests passing</span></div>
+          <div><strong>21</strong><span>tests passing</span></div>
           <div><strong>8</strong><span>native agent tools</span></div>
-          <div><strong>9</strong><span>SQLite tables</span></div>
+          <div><strong>11</strong><span>SQLite tables</span></div>
           <div><strong>0</strong><span>cloud note uploads</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper roadmap-section" id="roadmap">
+      <div class="section-inner">
+        <div class="section-heading split reveal">
+          <div>
+            <p class="kicker">07 / WHAT'S NEXT</p>
+            <h2>本地优先，<br>但给云端和 Windows 留好位置。</h2>
+          </div>
+          <p class="section-lede">这一版先把本机体验做好。云与跨平台先写成边界清楚的路线，不用「以后再说」糊弄过去。</p>
+        </div>
+        <div class="roadmap-grid">
+          <article class="roadmap-card reveal">
+            <span class="roadmap-step">NOW</span>
+            <h3>单文件 · 可迁移</h3>
+            <p>SQLite 单文件由 <code>os.homedir()</code> + <code>node:path</code> 定位，支持 <code>PAPER_TRAIL_HOME</code>。插件是纯 JS + Web UI，不依赖 macOS 专属接口；macOS 已实测。</p>
+          </article>
+          <article class="roadmap-card reveal" data-delay="80">
+            <span class="roadmap-step">NEXT</span>
+            <h3>先备份，再谈同步</h3>
+            <p><code>PAPER_TRAIL_HOME</code> 可以指向 iCloud / OneDrive / Dropbox 同步目录，但 SQLite WAL 直接多端同步不安全。近一步做带 schema 版本的 JSON 导出 / 导入，不要求云盘理解数据库。</p>
+          </article>
+          <article class="roadmap-card reveal" data-delay="160">
+            <span class="roadmap-step">LATER</span>
+            <h3>自己的云，自己的数据</h3>
+            <p>未来用 provider-agnostic 的同步适配层：本地 SQLite 仍是主副本，记录级版本与冲突需明确展示；再接 OneDrive / Dropbox / Google Drive / WebDAV。Windows 也要补真实安装与测试证据。</p>
+          </article>
+        </div>
+        <div class="roadmap-foot reveal">
+          <span class="roadmap-dot"></span>
+          <p>当前边界：云端多端同步尚未实现；macOS 已实测，Windows / Linux 待验证。<a href="https://github.com/HarperGo/dsh-paper-trail/blob/main/docs/cloud-and-platform.md" target="_blank" rel="noreferrer">看完整云端与平台方案 ↗</a></p>
         </div>
       </div>
     </section>
@@ -420,7 +475,7 @@
       <div class="section-inner">
         <div class="try-grid">
           <div class="try-copy reveal">
-            <p class="kicker">07 / TRY IT</p>
+            <p class="kicker">08 / TRY IT</p>
             <h2>三分钟，<br>在 DSH 里跑起来。</h2>
             <p class="section-lede">这是一个本地安装的 DeepSeek Harness bundle。需要一个活跃的聊天会话；所有内容保存在你的机器上。</p>
             <div class="try-links">

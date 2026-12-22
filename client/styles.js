@@ -915,6 +915,94 @@ export const PAPER_TRAIL_CSS = `
 }
 .pt-tree-title:hover { text-decoration: underline; }
 
+.pt-seed-evidence {
+  margin-top: 9px;
+  padding: 10px 12px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-left: 3px solid #8cae44;
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-layer-2);
+}
+.pt-seed-evidence-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.pt-seed-evidence p { margin: 5px 0 0; }
+.pt-seed-terms { color: var(--dsw-alias-label-primary); font-size: 12px; line-height: 1.65; }
+.pt-seed-authors { color: #586b2e; font-size: 12px; line-height: 1.65; }
+.pt-seed-relations {
+  margin: 16px 0 20px;
+  padding: 14px 16px;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: 12px;
+  background: var(--dsw-alias-bg-layer-2);
+}
+.pt-seed-relation { padding: 10px 0 0; }
+.pt-seed-relation + .pt-seed-relation { margin-top: 11px; border-top: 0.5px solid var(--dsw-alias-border-l1); }
+.pt-seed-relation-title { margin: 0; color: var(--dsw-alias-label-primary); font-size: 12px; font-weight: 600; line-height: 1.6; }
+.pt-seed-relation-line { margin: 4px 0 0; color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 1.65; }
+.pt-seed-relation .pt-hint { margin-top: 4px; }
+
+.pt-network-block { margin-top: 16px; }
+.pt-network-view { margin-top: 10px; overflow-x: auto; }
+.pt-network-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: 14px;
+  background: var(--dsw-alias-bg-layer-1);
+}
+.pt-net-edge { pointer-events: none; }
+.pt-net-edge-relation { stroke: #5f7c23; stroke-width: 2; opacity: 0.78; }
+.pt-net-edge-question { stroke: #657db5; stroke-width: 1.5; stroke-dasharray: 3 4; opacity: 0.68; }
+.pt-net-edge-similarity { stroke: #8b9c9a; stroke-width: 1; stroke-dasharray: 4 5; opacity: 0.38; }
+.pt-net-node { cursor: pointer; outline: none; }
+.pt-net-halo { opacity: 0; transition: opacity 0.18s ease; }
+.pt-net-node:hover .pt-net-halo,
+.pt-net-node:focus-visible .pt-net-halo { opacity: 0.2; }
+.pt-net-dot { stroke: #ffffff; stroke-width: 2; filter: drop-shadow(0 3px 5px rgba(23, 38, 24, 0.14)); transition: stroke-width 0.18s ease; }
+.pt-net-node:hover .pt-net-dot,
+.pt-net-node:focus-visible .pt-net-dot { stroke-width: 3.5; }
+.pt-net-label {
+  fill: var(--dsw-alias-label-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.2;
+  paint-order: stroke;
+  stroke: rgba(252, 250, 245, 0.93);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.pt-net-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 13px;
+  margin-top: 10px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.pt-net-legend-caption { color: var(--dsw-alias-label-tertiary); }
+.pt-net-legend-lines { margin-left: 7px; }
+.pt-net-legend-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.pt-net-legend-item > i { display: inline-block; width: 8px; height: 8px; flex: none; border-radius: 50%; }
+.pt-net-legend-line { width: 18px !important; height: 0 !important; border-radius: 0 !important; border-top: 1.5px solid #5f7c23; background: transparent !important; }
+.pt-net-legend-line.is-question { border-color: #657db5; border-top-style: dashed; }
+.pt-net-legend-line.is-similarity { border-color: #8b9c9a; border-top-style: dotted; }
+.pt-net-footnote { margin-top: 8px; }
+.pt-tree-details { margin-top: 15px; padding-top: 11px; border-top: 0.5px solid var(--dsw-alias-border-l1); }
+.pt-tree-details > summary { cursor: pointer; color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 1.7; }
+.pt-tree-details[open] > summary { margin-bottom: 10px; }
+@media (max-width: 767px) {
+  .pt-network-svg { min-width: 720px; }
+}
+
 @media (max-width: 767px) {
   .pt-page { padding: 20px 16px 36px; }
   .pt-head { align-items: flex-start; flex-direction: column; gap: 4px; }

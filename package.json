@@ -1,6 +1,6 @@
 {
   "name": "dsh-paper-trail",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A local-first literature discovery and memory plugin for DeepSeek Harness",
   "homepage": "https://harpergo.github.io/dsh-paper-trail/",
   "repository": {
@@ -10,7 +10,13 @@
   "bugs": {
     "url": "https://github.com/HarperGo/dsh-paper-trail/issues"
   },
-  "keywords": ["deepseek-harness", "dsh-plugin", "research", "paper-discovery", "local-first"],
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "research",
+    "paper-discovery",
+    "local-first"
+  ],
   "type": "module",
   "main": "./index.js",
   "files": [
@@ -37,7 +43,9 @@
         "@deepseek-ai/dsh-client-ui-layout",
         "@deepseek-ai/dsh-client-ui-react"
       ],
-      "external": ["react"]
+      "external": [
+        "react"
+      ]
     }
   },
   "license": "MIT",
@@ -54,5 +62,8 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "d3-force": "^3.0.0"
   }
 }

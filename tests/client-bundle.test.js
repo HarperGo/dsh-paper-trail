@@ -299,3 +299,44 @@ test('opening a recommended paper shows its intro and saves notes and relations'
   assert.match(rendered, /Previous paper → A test paper/)
   assert.match(rendered, /与已有文献的关联（1）/)
 })
+
+test('seed recommendation view shows lexical evidence, shared authors and network entry copy', async () => {
+  const saved = { id: 'topic:saved', name: 'Agent 评测' }
+  const seedOne = { id: 'arxiv:seed-1', title: 'Seed paper one', authors: ['A. One'], year: 2024, url: 'https://arxiv.org/abs/0000.00001', abstract: 'Agent evaluation', source: 'arxiv' }
+  const seedTwo = { id: 'arxiv:seed-2', title: 'Seed paper two', authors: ['A. One', 'B. Two'], year: 2024, url: 'https://arxiv.org/abs/0000.00002', abstract: 'Agent evaluation', source: 'arxiv' }
+  const similarity = { score: 21, shared_terms: ['agent', 'evaluation'], shared_title_terms: ['agent'], shared_authors: ['A. One'], same_author_hint: true, basis: '标题与摘要的词面重合 + 作者重合（不依赖语义模型）' }
+  const neighbor = (id, title, seed) => ({
+    id, title, authors: ['A. One'], year: 2025, url: 'https://arxiv.org/abs/0000.00003', source: 'arxiv',
+    reason: `与种子「${seed.title}」最相近`, status: 'suggested', already_in_library: false, note_count: 0,
+    seed_id: seed.id, seed_title: seed.title, similarity,
+  })
+  const seedResult = {
+    topic: 'Agent 评测', mode: 'seed', seeds: [seedOne, seedTwo],
+    seed_relations: [{ a_id: seedOne.id, b_id: seedTwo.id, a_title: seedOne.title, b_title: seedTwo.title, score: 40, shared_terms: ['agent', 'evaluation'], shared_authors: ['A. One'], basis: '标题与摘要的词面重合 + 作者重合（不依赖语义模型）' }],
+    groups: [{ source: 'seed', count: 4, papers: [
+      neighbor('arxiv:n1', 'Neighbor paper one', seedOne), neighbor('arxiv:n2', 'Neighbor paper two', seedOne),
+      neighbor('arxiv:n3', 'Neighbor paper three', seedTwo), neighbor('arxiv:n4', 'Neighbor paper four', seedTwo),
+    ] }],
+  }
+  const h = harness(saved, async request => {
+    if (request.op === 'seed.discover') return seedResult
+    if (request.op === 'history.list') return { runs: [] }
+    throw new Error(`unexpected UI request: ${request.op}`)
+  })
+  let tree = h.render()
+  const description = nodesOf(tree).find(node => node.type === 'textarea')
+  description.props.onChange({ target: { value: '2210.03629\n2305.10601' } })
+  tree = h.render()
+  await findButton(tree, '种子相近 2 篇').props.onClick()
+  await settle()
+  tree = h.render()
+  const rendered = textOf(tree)
+  assert.match(rendered, /种子论文推荐/)
+  assert.match(rendered, /种子论文之间可能的联系/)
+  assert.match(rendered, /共同关键词：agent · evaluation/)
+  assert.match(rendered, /共享作者：A\. One/)
+  assert.match(rendered, /词面线索 2 个/)
+  const request = h.requests.find(item => item.op === 'seed.discover')
+  assert.deepEqual(request.seeds, ['2210.03629', '2305.10601'])
+  assert.equal(request.topic_id, 'topic:saved')
+})
