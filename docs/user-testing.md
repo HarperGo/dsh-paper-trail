@@ -10,7 +10,7 @@ PaperTrail 目前公开的五轮迭代，来自 5 位同学试用后给出的真
 2. 我们做了哪个具体改动；
 3. 改动后怎么验证。
 
-完整的反馈与改动对照见 [iteration-log.md](iteration-log.md)，网页对应位置是 **05 / CLASSMATE FEEDBACK → CHANGE**。
+完整的反馈与改动对照见 [iteration-log.md](iteration-log.md)，网页对应位置是 **02 / SIX ROUNDS OF FEEDBACK → CHANGE**（01–05 轮是同学试用，06 轮是朋友评审）。
 
 ## 试用主要想验证什么
 

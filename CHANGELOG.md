@@ -14,6 +14,7 @@ Reviewed by a friend after 0.1.0: sharper recommendation motive, seed-paper neig
 ### Changed
 
 - Homepage and README now lead with the recommendation problem: "what should I read next?"
+- The website story is now ordered as: why → six rounds of feedback (five classmates + one friend review) → the highlights led by "可调" → demo → features. The network has its own wide screenshot.
 - The demo recording and screenshots were refreshed for the new recommendation wording and network view.
 - `paper_map` and the workbench map response include a `network` payload.
 - Added `d3-force` for deterministic graph layout.
