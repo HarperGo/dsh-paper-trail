@@ -1,0 +1,58 @@
+{
+  "name": "dsh-paper-trail",
+  "version": "0.1.0",
+  "description": "A local-first literature discovery and memory plugin for DeepSeek Harness",
+  "homepage": "https://harpergo.github.io/dsh-paper-trail/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HarperGo/dsh-paper-trail.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HarperGo/dsh-paper-trail/issues"
+  },
+  "keywords": ["deepseek-harness", "dsh-plugin", "research", "paper-discovery", "local-first"],
+  "type": "module",
+  "main": "./index.js",
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "skills",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24",
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-react"
+      ],
+      "external": ["react"]
+    }
+  },
+  "license": "MIT",
+  "scripts": {
+    "build:client": "node scripts/build-client.js",
+    "prepack": "npm run build:client",
+    "test": "node --test"
+  },
+  "exports": {
+    ".": {
+      "default": "./index.js"
+    },
+    "./client": "./client.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

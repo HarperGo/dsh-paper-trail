@@ -1,0 +1,47 @@
+name: Trial feedback / 试用反馈
+description: 分享一次真实试用中的卡点、原话与复测结果
+title: "[Trial] "
+labels: ["trial-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢试用 PaperTrail。请只填写你实际遇到的体验，不要补写未发生的过程。
+        如包含姓名、界面截图或论文笔记，请先匿名化或遮挡。
+  - type: dropdown
+    id: task
+    attributes:
+      label: 你当时在做什么？
+      options:
+        - 创建课题 / 切换课题
+        - 三路发现
+        - 阅读论文、写收获记录
+        - 推荐历史
+        - 研究脉络 / 论文关联
+        - 我的文献 / 模糊找回
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: friction
+    attributes:
+      label: 卡在哪里 / 什么地方让你犹豫？
+      description: 尽量写你当时的原话或可观察的行为。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 如果重来，你希望它怎么做？
+  - type: input
+    id: context
+    attributes:
+      label: 试用背景（可选）
+      description: 例如「研究生，平时读 CS 论文」；不需要真实姓名。
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 引用许可
+      options:
+        - label: 可以匿名引用这条反馈用于项目迭代记录
+          required: false

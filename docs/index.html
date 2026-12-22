@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PaperTrail — 让每一次阅读，都成为下一次研究的起点</title>
+  <meta name="description" content="PaperTrail 是一个 DeepSeek Harness 原生插件：把课题级论文发现、阅读收获、推荐历史和研究脉络，连成一条顺畅的科研工作流。">
+  <meta name="theme-color" content="#0b100d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PaperTrail — 让每一次阅读，都成为下一次研究的起点">
+  <meta property="og:description" content="DeepSeek Harness 原生插件：课题级论文发现、阅读收获、推荐历史与研究脉络。">
+  <meta property="og:image" content="https://harpergo.github.io/dsh-paper-trail/assets/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://harpergo.github.io/dsh-paper-trail/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c9f46a'/%3E%3Cpath d='M17 19h20l10 10v16H17z' fill='none' stroke='%230b100d' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M37 19v10h10' fill='none' stroke='%230b100d' stroke-width='4'/%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="PaperTrail 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M6 5h13l7 7v15H6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 5v7h7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10.5 19.5h11M10.5 23h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </span>
+      <span>PaperTrail</span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#story">为什么做</a>
+      <a href="#loop">工作流</a>
+      <a href="#demo">演示</a>
+      <a href="#iterations">迭代</a>
+      <a href="#under-the-hood">实现</a>
+    </nav>
+    <a class="nav-cta" href="https://github.com/HarperGo/dsh-paper-trail" target="_blank" rel="noreferrer">
+      GitHub <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <svg class="hero-network" viewBox="0 0 1400 820" aria-hidden="true">
+        <path d="M985 96 1110 184 1278 136 1240 308 1074 362 1006 488 850 454 784 615 659 530 561 610 454 494"/>
+        <path d="M1110 184 1074 362 1006 488 1128 566 1278 466 1240 308"/>
+        <path d="M850 454 784 615 870 730 1128 566"/>
+        <path d="M659 530 650 694 870 730"/>
+        <g>
+          <circle cx="985" cy="96" r="3"/><circle cx="1110" cy="184" r="5"/><circle cx="1278" cy="136" r="2"/>
+          <circle cx="1240" cy="308" r="4"/><circle cx="1074" cy="362" r="3"/><circle cx="1006" cy="488" r="5"/>
+          <circle cx="850" cy="454" r="3"/><circle cx="784" cy="615" r="4"/><circle cx="659" cy="530" r="3"/>
+          <circle cx="561" cy="610" r="2"/><circle cx="454" cy="494" r="2"/><circle cx="1128" cy="566" r="4"/>
+          <circle cx="1278" cy="466" r="3"/><circle cx="870" cy="730" r="3"/><circle cx="650" cy="694" r="2"/>
+        </g>
+      </svg>
+
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> DEEPSEEK HARNESS · NATIVE PLUGIN</p>
+          <h1><span class="hero-line">让每一次阅读，</span><span class="hero-line">都成为下一次</span><span class="hero-line">研究的<span class="accent">起点。</span></span></h1>
+          <p class="lede">PaperTrail 把课题级论文发现、阅读收获、推荐历史和研究脉络，连成一条连续的科研工作流。在 DSH 里，而不是散落在十个标签页里。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#demo">看 24 秒演示 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="https://github.com/HarperGo/dsh-paper-trail" target="_blank" rel="noreferrer">在 GitHub 看源码 <span aria-hidden="true">↗</span></a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>原生插件</dt><dd>8 <small>Agent tools</small></dd></div>
+            <div><dt>三个入口</dt><dd>1 <small>条闭环</small></dd></div>
+            <div><dt>回归测试</dt><dd>17 <small>passing</small></dd></div>
+            <div><dt>数据位置</dt><dd>Local <small>SQLite</small></dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual reveal" data-delay="120">
+          <div class="hero-window">
+            <div class="window-chrome" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <em>PaperTrail / DSH Workbench</em>
+              <i>本地文献工作台</i>
+            </div>
+            <img src="./assets/discover.png" alt="PaperTrail 论文发现页：当前课题、三路发现设置、推荐结果和推荐历史" width="1440" height="1000" fetchpriority="high">
+            <div class="window-foot">实机截图 · 演示数据</div>
+          </div>
+          <div class="float-chip chip-one"><span class="live-dot"></span>上次推荐 · 已恢复</div>
+          <div class="float-chip chip-two">↗ 从推荐文章，直接进入阅读</div>
+        </div>
+      </div>
+      <p class="hero-scroll"><span aria-hidden="true">↓</span> 从一次真实的科研阅读开始</p>
+    </section>
+
+    <section class="section section-paper" id="story">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <p class="kicker">01 / THE GAP</p>
+          <h2>论文不是找不到，<br>是读完以后<span class="underline">没有下一步。</span></h2>
+          <p class="section-lede">我把自己读论文时最常重复的动作拆开看，发现问题不在“搜得不够多”，而是发现、阅读、记忆是三个互不相连的地方。</p>
+        </div>
+        <div class="pain-grid">
+          <article class="pain-card reveal">
+            <span class="pain-number">01</span>
+            <div class="pain-glyph glyph-a" aria-hidden="true">⌕</div>
+            <h3>推荐在聊天里，<br>读完就散</h3>
+            <p>搜索结果是一串回复，课题一换就要重说一遍。离开页面再回来，刚才那批论文和排序已经不见了。</p>
+            <p class="pain-foot">发现 → 没有延续</p>
+          </article>
+          <article class="pain-card reveal" data-delay="80">
+            <span class="pain-number">02</span>
+            <div class="pain-glyph glyph-b" aria-hidden="true">✎</div>
+            <h3>笔记和原文分家，<br>几天后想不起为什么存</h3>
+            <p>“这篇不错”，然后呢？换一种说法找不回，也记不住是哪条线索把你带到了它。</p>
+            <p class="pain-foot">阅读 → 没有留下</p>
+          </article>
+          <article class="pain-card reveal" data-delay="160">
+            <span class="pain-number">03</span>
+            <div class="pain-glyph glyph-c" aria-hidden="true">⌘</div>
+            <h3>读了二十篇，<br>只有文件夹，没有脉络</h3>
+            <p>问题、证据和一篇篇论文之间的关系，只存在于脑子里。换课题、过几周，连接就断了。</p>
+            <p class="pain-foot">积累 → 没有复利</p>
+          </article>
+        </div>
+        <div class="pull-quote reveal">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p>好的科研工具，不是帮你找到更多，<br>而是帮你留下可以继续的下一步。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="loop">
+      <div class="section-inner">
+        <div class="section-heading split reveal">
+          <div>
+            <p class="kicker">02 / THE LOOP</p>
+            <h2>一条闭环，<br>而不是四个按钮。</h2>
+          </div>
+          <p class="section-lede">从感兴趣的方向，到一篇论文、一句收获，再到论文之间的关系：每一次点击，都在为下一次使用留下东西。</p>
+        </div>
+        <ol class="loop-rail">
+          <li class="loop-step reveal">
+            <span class="step-index">01</span>
+            <span class="step-icon" aria-hidden="true">◎</span>
+            <h3>立题</h3>
+            <p>写下一句研究兴趣。未解决的问题，也会进入之后的检索线索。</p>
+          </li>
+          <li class="loop-step reveal" data-delay="70">
+            <span class="step-index">02</span>
+            <span class="step-icon" aria-hidden="true">✦</span>
+            <h3>三路发现</h3>
+            <p>课题相关、社区热门、意外探索按配比混合；每条推荐都说明来源和理由。</p>
+          </li>
+          <li class="loop-step reveal" data-delay="140">
+            <span class="step-index">03</span>
+            <span class="step-icon" aria-hidden="true">▤</span>
+            <h3>阅读 · 记一句</h3>
+            <p>点进推荐，先看一句摘要简介；写下自己的收获，自动归档为已读。</p>
+          </li>
+          <li class="loop-step reveal" data-delay="210">
+            <span class="step-index">04</span>
+            <span class="step-icon" aria-hidden="true">⌘</span>
+            <h3>关联 · 看见脉络</h3>
+            <p>把这篇论文和已有文献连起来。关系树和研究问题一起，成为下一次的入口。</p>
+          </li>
+        </ol>
+        <div class="loop-foot reveal">
+          <span class="loop-foot-mark">↳</span>
+          <p>下一次打开 PaperTrail，上次的推荐、读过的笔记和建过的关系都还在。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper demo-section" id="demo">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <p class="kicker">03 / SEE IT MOVE</p>
+          <h2>24 秒，<br>看一条阅读链走完。</h2>
+          <p class="section-lede">从推荐列表点进论文，写下一句收获，再把它和已有文献连起来。录屏为真实运行界面，使用示例数据。</p>
+        </div>
+        <figure class="demo-frame reveal">
+          <div class="demo-bar">
+            <span class="demo-dot"></span>
+            <span>PaperTrail · product walkthrough</span>
+            <span class="demo-time">00:24</span>
+          </div>
+          <video autoplay muted loop playsinline controls preload="metadata" poster="./assets/demo-poster.jpg" aria-label="PaperTrail 24 秒产品演示">
+            <source src="./assets/demo.mp4" type="video/mp4">
+            你的浏览器不支持视频播放。请<a href="./assets/demo.mp4">下载 MP4</a>。
+          </video>
+        </figure>
+        <div class="demo-under">
+          <p><span class="legend-dot"></span> 推荐 → 阅读 → 保存收获 → 建立关联 → 关系树</p>
+          <p class="muted">静音自动循环 · <a href="./assets/demo.gif">GIF 版本</a> · <a href="./assets/demo.mp4">下载 MP4</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper features-section" id="features">
+      <div class="section-inner">
+        <div class="section-heading split reveal">
+          <div>
+            <p class="kicker">04 / PRODUCT SURFACE</p>
+            <h2>少一点跳转，<br>多一点记得住。</h2>
+          </div>
+          <p class="section-lede">三个页面，共用同一个本地数据库。没有把交互藏在提示词里，界面本身就是产品。</p>
+        </div>
+
+        <div class="bento">
+          <article class="feature-card feature-wide reveal">
+            <div class="feature-copy">
+              <p class="feature-label">DISCOVER</p>
+              <h3>推荐不是一列链接，<br>是一份有解释的候选集</h3>
+              <p>每条论文标明推荐原因、年份、来源与是否已在文献库；课题相关、社区热门、意外探索可独立调整配比。Hugging Face 的热度只作为社区信号，不冒充学术影响力。</p>
+              <ul class="chips">
+                <li>6 : 3 : 1 默认配比</li>
+                <li>arXiv 429 不重试</li>
+                <li>来源分组，单源失败也保留其他结果</li>
+              </ul>
+            </div>
+            <div class="feature-shot">
+              <img src="./assets/discover-results.png" alt="三路发现结果页：课题相关、社区热门、意外探索各自分组，并显示推荐原因" loading="lazy" width="1440" height="1000">
+            </div>
+          </article>
+
+          <article class="feature-card feature-half reveal">
+            <div class="feature-copy">
+              <p class="feature-label">READ &amp; REMEMBER</p>
+              <h3>点进论文，<br>先读一句话。</h3>
+              <p>一句话简介取摘要首句，完整摘要可展开。我的收获记录保存在当前课题下，保存即归档到「我的文献」并标记已读。</p>
+            </div>
+            <div class="feature-shot">
+              <img src="./assets/reader-note.png" alt="论文阅读页：一句话简介、阅读状态、我的收获记录和已保存的笔记" loading="lazy" width="1440" height="1000">
+            </div>
+          </article>
+
+          <article class="feature-card feature-half reveal" data-delay="80">
+            <div class="feature-copy">
+              <p class="feature-label">CONNECT</p>
+              <h3>读完以后，<br>和之前的论文握个手。</h3>
+              <p>从已有文献中选择一篇，用「基于 / 扩展 / 对比 / 相关 / 应用 / 背景」标记关系。研究脉络把它画成关系树，节点还能点回阅读页。</p>
+            </div>
+            <div class="feature-shot">
+              <img src="./assets/research-map.png" alt="研究脉络页：研究问题、论文关系树、文献与笔记" loading="lazy" width="1440" height="1000">
+            </div>
+          </article>
+
+          <article class="feature-card feature-compact reveal">
+            <p class="feature-label">CONTINUITY</p>
+            <h3>离开再回来，<br>它还记得。</h3>
+            <p>每次推荐保存为一次运行快照。当前课题自动恢复上次结果，历史按时间展开；旧记录从事件日志回填，并标注“从本地历史恢复”。</p>
+            <img src="./assets/history.png" alt="论文发现页内部的推荐历史列表" loading="lazy" width="1440" height="1000">
+          </article>
+
+          <article class="feature-card feature-compact reveal" data-delay="80">
+            <p class="feature-label">LIBRARY</p>
+            <h3>我的文献，<br>只留真正会被用到的东西。</h3>
+            <p>删掉了与工作流脱节的独立表单。文献随课题自动加载，标题和「阅读与笔记」都回到同一个阅读入口；模糊找回随时可用。</p>
+            <img src="./assets/library.png" alt="我的文献页：模糊找回和当前课题文献列表" loading="lazy" width="1440" height="1000">
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark iterations-section" id="iterations">
+      <div class="section-inner">
+        <div class="section-heading split reveal">
+          <div>
+            <p class="kicker">05 / FEEDBACK → CHANGE</p>
+            <h2>这一版，<br>不是一次做出来的。</h2>
+          </div>
+          <p class="section-lede">每一轮都用“真实反馈 → 改动 → 验证”记录。目前的公开反馈来自项目作者在真实使用中给出的原话和开发对话。</p>
+        </div>
+
+        <div class="iteration-layout">
+          <aside class="iteration-aside reveal">
+            <p class="aside-index">05<span>轮</span></p>
+            <p>真实反馈驱动的迭代</p>
+            <div class="aside-rule"></div>
+            <ul>
+              <li><span>01</span>聊天 → 工作台</li>
+              <li><span>02</span>推荐 → 留得住</li>
+              <li><span>03</span>历史 → 回到发现</li>
+              <li><span>04</span>阅读 → 进入文献库</li>
+              <li><span>05</span>文献 → 连成关系树</li>
+            </ul>
+            <a class="text-link" href="https://github.com/HarperGo/dsh-paper-trail/blob/main/docs/iteration-log.md" target="_blank" rel="noreferrer">完整迭代日志 <span aria-hidden="true">↗</span></a>
+          </aside>
+
+          <ol class="timeline">
+            <li class="timeline-item reveal">
+              <div class="timeline-meta"><span class="timeline-num">01</span><span>工作台 · 入口</span></div>
+              <h3>从聊天回复，走到可以操作的页面</h3>
+              <p class="feedback-quote"><em>观察</em>　早期版本的能力主要留在聊天回复里：推荐、切换课题、写笔记，都要在对话和侧栏之间来回复制。</p>
+              <p>把课题选择与创建、三路发现、阅读状态、我的文献、研究问题和研究脉络都接入同一个工作台；按钮直接调用 PaperTrail Host，不再把下一步丢回聊天。</p>
+              <p class="timeline-edge"><span>改动</span> 8 个原生工具 + 本地命令桥 + 3 个页面</p>
+            </li>
+            <li class="timeline-item reveal">
+              <div class="timeline-meta"><span class="timeline-num">02</span><span>连续性 · 滚动</span></div>
+              <h3>“离开页面再回来，上次推荐还在吗？”</h3>
+              <p class="feedback-quote">“离开 PaperTrail 页面再回来，上次推荐结果消失；希望一直保留到下一次推荐。”<br>“推荐结果放太下面，页面无法滚动。”</p>
+              <p>新增 <code>discovery_runs</code> 保存每次推荐快照；进入页面自动读取最近一次，并修复真正的滚动容器。旧的推荐从事件日志中回填为「从本地历史恢复」。</p>
+              <p class="timeline-edge"><span>验证</span> 离开再回来，9 篇结果和 3 条历史都在</p>
+            </li>
+            <li class="timeline-item reveal">
+              <div class="timeline-meta"><span class="timeline-num">03</span><span>信息架构</span></div>
+              <h3>推荐历史，应该属于论文发现</h3>
+              <p class="feedback-quote">“把推荐历史的功能，放在论文发现这一页的里面。因为其实这两个功能是从属关系。”</p>
+              <p>删掉顶层的「推荐历史」tab，把历史列表放在发现结果下方。新的推荐完成以后，当前课题的历史列表即时刷新。</p>
+              <p class="timeline-edge"><span>结果</span> 顶部只留 3 个入口，历史回到发现流程里</p>
+            </li>
+            <li class="timeline-item reveal">
+              <div class="timeline-meta"><span class="timeline-num">04</span><span>阅读 · 笔记</span></div>
+              <h3>推荐不是终点，读完要能留下东西</h3>
+              <p class="feedback-quote">“推荐的论文，能不能点击以后进入一个读论文的页面？……下面可以写我的收获记录，保存以后直接存档在我的文献这一边的相关内容中。”</p>
+              <p>新增论文阅读页：一句话简介、状态、收获记录；保存后自动变为已读并写入「我的文献」。与此同时，删除了旧的无上下文笔记表单。</p>
+              <p class="timeline-edge"><span>删除</span> 「我的文献」里与流程脱节的「论文与阅读记录」卡片</p>
+            </li>
+            <li class="timeline-item reveal">
+              <div class="timeline-meta"><span class="timeline-num">05</span><span>研究脉络</span></div>
+              <h3>读了这么多，它们之间是什么关系？</h3>
+              <p class="feedback-quote">“能不能在前面读文献的时候加入跟之前的文献的关联？然后在脉络的这一边就可以体现成一种图或者树的形式。”</p>
+              <p>阅读页加入 6 种手动关系；研究方向以树形展开。关系不会由模型自动推断，只有用户确认过的连接才会出现在脉络里。</p>
+              <p class="timeline-edge"><span>验证</span> 17 项自动化测试，包含跨课题与自关联校验</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="iteration-note reveal">
+          <span class="note-icon" aria-hidden="true">i</span>
+          <p><strong>记录来源</strong>：以上五轮来自项目作者的真实使用反馈与开发对话（2026-12-20—22），没有虚构的同学评价。下一轮 3–5 位同学的 15 分钟试用脚本与空白记录表已在仓库中，真实结果会继续补入。</p>
+          <a href="https://github.com/HarperGo/dsh-paper-trail/blob/main/docs/user-testing.md" target="_blank" rel="noreferrer">试用脚本 ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-paper arch-section" id="under-the-hood">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <p class="kicker">06 / UNDER THE HOOD</p>
+          <h2>不是网页 demo，<br>是一个 <span class="underline">DSH 原生插件。</span></h2>
+          <p class="section-lede">Agent 工具和侧栏工作台共用同一个 Host 服务和本地 SQLite；页面是真实交互，不是一个套了壳的静态原型。</p>
+        </div>
+        <div class="arch-layout">
+          <div class="arch-diagram reveal" role="img" aria-label="架构示意：arXiv 与 Hugging Face Daily Papers 进入 PaperTrail Host，Host 连接本地 SQLite，并通过 8 个 Agent tools 和本地命令桥分别连接 DSH 对话与侧栏工作台。">
+            <div class="arch-row arch-sources">
+              <span class="arch-label">SOURCES</span>
+              <div class="arch-node">arXiv<small>topic match</small></div>
+              <div class="arch-node">Hugging Face Daily<small>community signal</small></div>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">↓</div>
+            <div class="arch-row arch-host">
+              <span class="arch-label">HOST</span>
+              <div class="arch-node arch-node-main">
+                <b>PaperTrail service</b>
+                <span>topics · discover · notes · recall · map</span>
+              </div>
+              <div class="arch-node arch-node-db">
+                <b>SQLite</b>
+                <span>~/.paper-trail/</span>
+              </div>
+            </div>
+            <div class="arch-arrow arch-arrow-split" aria-hidden="true">↓ &nbsp;&nbsp; ↓</div>
+            <div class="arch-row arch-clients">
+              <span class="arch-label">DSH</span>
+              <div class="arch-node"><b>Agent chat</b><small>8 native tools</small></div>
+              <div class="arch-node"><b>Sidebar workbench</b><small>local command bridge</small></div>
+            </div>
+          </div>
+          <div class="arch-notes">
+            <article class="arch-note reveal">
+              <span class="arch-note-icon" aria-hidden="true">01</span>
+              <h3>Agent 能懂，<br>也因为它在场。</h3>
+              <p>不是只做一张漂亮的页面：8 个 Agent 工具覆盖课题、发现、状态、笔记、找回、文献库、问题与脉络，两套入口读写同一份数据。</p>
+            </article>
+            <article class="arch-note reveal" data-delay="70">
+              <span class="arch-note-icon" aria-hidden="true">02</span>
+              <h3>本地优先，<br>不是一句口号。</h3>
+              <p>论文元数据与个人笔记保存在本机 SQLite。笔记不会发给 arXiv 或 Hugging Face；只有发现检索需要网络。</p>
+            </article>
+            <article class="arch-note reveal" data-delay="140">
+              <span class="arch-note-icon" aria-hidden="true">03</span>
+              <h3>该诚实的地方，<br>不自动生成。</h3>
+              <p>HF 热度标注为社区活动；关系只来自用户确认；没有向量检索时也不假装记得。范围写在 README 和限制里。</p>
+            </article>
+          </div>
+        </div>
+        <div class="metric-strip reveal">
+          <div><strong>17</strong><span>tests passing</span></div>
+          <div><strong>8</strong><span>native agent tools</span></div>
+          <div><strong>9</strong><span>SQLite tables</span></div>
+          <div><strong>0</strong><span>cloud note uploads</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark try-section" id="try">
+      <div class="section-inner">
+        <div class="try-grid">
+          <div class="try-copy reveal">
+            <p class="kicker">07 / TRY IT</p>
+            <h2>三分钟，<br>在 DSH 里跑起来。</h2>
+            <p class="section-lede">这是一个本地安装的 DeepSeek Harness bundle。需要一个活跃的聊天会话；所有内容保存在你的机器上。</p>
+            <div class="try-links">
+              <a class="btn btn-primary" href="https://github.com/HarperGo/dsh-paper-trail" target="_blank" rel="noreferrer">查看源码 <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-ghost" href="https://github.com/HarperGo/dsh-paper-trail/blob/main/README.md" target="_blank" rel="noreferrer">安装说明 <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="try-meta">DeepSeek Harness 0.3.0-rc.4 · Node 24.22.3 · MIT</p>
+          </div>
+          <div class="install-card reveal" data-delay="100">
+            <div class="install-head">
+              <span><i></i><i></i><i></i></span>
+              <span>local install</span>
+              <button type="button" class="copy-button" id="copyInstall">复制命令</button>
+            </div>
+            <pre><code id="installCode">git clone https://github.com/HarperGo/dsh-paper-trail.git
+cd dsh-paper-trail
+npm install
+npm run build:client
+npm test
+
+# 然后在 DSH 中：
+# 插件管理 → 安装本地目录 → 选择本文件夹
+# 打开一个聊天会话 → 侧栏 PaperTrail</code></pre>
+            <div class="install-foot"><span class="live-dot"></span> 示例数据仅用于演示；你的笔记只在本机。</div>
+          </div>
+        </div>
+        <div class="closing reveal">
+          <span class="closing-mark" aria-hidden="true">✦</span>
+          <p>如果你也在做科研工具，<br>欢迎试用、挑刺，或者告诉我你读完论文以后卡在哪里。</p>
+          <a class="closing-link" href="https://github.com/HarperGo/dsh-paper-trail/issues/new?template=trial-feedback.yml" target="_blank" rel="noreferrer">提交一条真实试用反馈 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M6 5h13l7 7v15H6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 5v7h7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10.5 19.5h11M10.5 23h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </span>
+        <div><strong>PaperTrail</strong><span>Discover · Remember · Connect</span></div>
+      </div>
+      <p class="footer-made">为科研阅读而做。<br>设计、实现与迭代：<a href="https://github.com/HarperGo" target="_blank" rel="noreferrer">Yifan Yang · HarperGo</a></p>
+      <div class="footer-links">
+        <a href="https://github.com/HarperGo/dsh-paper-trail" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://github.com/HarperGo/dsh-paper-trail/blob/main/docs/research.md" target="_blank" rel="noreferrer">调研原稿</a>
+        <a href="https://github.com/HarperGo/dsh-paper-trail/blob/main/docs/iteration-log.md" target="_blank" rel="noreferrer">迭代日志</a>
+      </div>
+      <p class="footer-note">页面为产品展示站；所有界面截图来自真实插件运行，使用示例研究主题与示例数据。2026 · MIT</p>
+    </div>
+  </footer>
+
+  <script src="./site.js" defer></script>
+</body>
+</html>

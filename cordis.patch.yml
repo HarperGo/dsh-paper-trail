@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-paper-trail
+      name: 'dsh-paper-trail'
+      config: {}
