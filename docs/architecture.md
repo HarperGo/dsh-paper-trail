@@ -2,6 +2,8 @@
 
 PaperTrail is a DeepSeek Harness bundle with two product surfaces that share one local store:
 
+Recommendation is the main loop. The reading page, saved notes, recommendation history and research map exist to make the "what should I read next?" loop continue instead of ending at a list of links.
+
 ```text
 arXiv ─────────┐
                ├─ PaperTrail Host service ── SQLite (~/.paper-trail/paper-trail.sqlite3)
@@ -29,6 +31,13 @@ Each run fans out into up to three groups:
 3. **Exploration** — recent Daily Papers ranked by low lexical overlap with the topic.
 
 The search terms are expanded by the active chat model. The result is deduplicated. Each source reports errors independently; an arXiv HTTP 429 is returned as a source-level error and does not trigger an immediate retry.
+
+The three groups, quotas and the reasons attached to them are the main product controls:
+
+- `topic` uses the topic description / optional query and up to three open research questions, then searches arXiv.
+- `trending` takes recent Hugging Face Daily Papers ordered by community upvotes.
+- `explore` takes recent Daily Papers with lower lexical overlap against the topic query and reading history, then prefers community upvotes as a tie breaker.
+- Presets are `focused` (8:1:1), `balanced` (6:3:1) and `explore` (4:3:3), plus custom integer weights. Quotas are split by weight.
 
 ## Persistence and recovery
 

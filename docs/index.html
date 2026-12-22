@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PaperTrail — 让每一次阅读，都成为下一次研究的起点</title>
-  <meta name="description" content="PaperTrail 是一个 DeepSeek Harness 原生插件：把课题级论文发现、阅读收获、推荐历史和研究脉络，连成一条顺畅的科研工作流。">
+  <title>PaperTrail — 让每一次推荐，都成为下一次阅读的起点</title>
+  <meta name="description" content="PaperTrail 是一个 DeepSeek Harness 原生插件：用可调配比的三路论文推荐回答「下一篇读什么」，再把阅读收获、历史与关联留下来。">
   <meta name="theme-color" content="#0b100d">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PaperTrail — 让每一次阅读，都成为下一次研究的起点">
-  <meta property="og:description" content="DeepSeek Harness 原生插件：课题级论文发现、阅读收获、推荐历史与研究脉络。">
+  <meta property="og:title" content="PaperTrail — 让每一次推荐，都成为下一次阅读的起点">
+  <meta property="og:description" content="面向科研阅读的三路论文推荐工作台：课题相关 × 社区热门 × 意外探索。可调比例，来源与理由清楚。">
   <meta property="og:image" content="https://harpergo.github.io/dsh-paper-trail/assets/og-cover.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://harpergo.github.io/dsh-paper-trail/">
@@ -58,15 +58,15 @@
       <div class="hero-inner">
         <div class="hero-copy reveal">
           <p class="eyebrow"><span class="eyebrow-dot"></span> DEEPSEEK HARNESS · NATIVE PLUGIN</p>
-          <h1><span class="hero-line">让每一次阅读，</span><span class="hero-line">都成为下一次</span><span class="hero-line">研究的<span class="accent">起点。</span></span></h1>
-          <p class="lede">PaperTrail 把课题级论文发现、阅读收获、推荐历史和研究脉络，连成一条连续的科研工作流。在 DSH 里，而不是散落在十个标签页里。</p>
+          <h1><span class="hero-line">让每一次推荐，</span><span class="hero-line">都成为下一次</span><span class="hero-line">阅读的<span class="accent">起点。</span></span></h1>
+          <p class="lede">PaperTrail 是一个 DeepSeek Harness 原生插件，先解决科研阅读里最靠前的问题——<strong class="lede-strong">下一篇该读哪篇</strong>：课题相关、社区热门、意外探索三路按比例推荐，来源和理由都摆在你面前；读完之后，再把收获、历史和论文关联留下来。</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#demo">看 24 秒演示 <span aria-hidden="true">↓</span></a>
             <a class="btn btn-ghost" href="https://github.com/HarperGo/dsh-paper-trail" target="_blank" rel="noreferrer">在 GitHub 看源码 <span aria-hidden="true">↗</span></a>
           </div>
           <dl class="hero-stats">
             <div><dt>原生插件</dt><dd>8 <small>Agent tools</small></dd></div>
-            <div><dt>三个入口</dt><dd>1 <small>条闭环</small></dd></div>
+            <div><dt>推荐路径</dt><dd>3 <small>条可调比例</small></dd></div>
             <div><dt>回归测试</dt><dd>17 <small>passing</small></dd></div>
             <div><dt>数据位置</dt><dd>Local <small>SQLite</small></dd></div>
           </dl>
@@ -86,42 +86,42 @@
           <div class="float-chip chip-two">↗ 从推荐文章，直接进入阅读</div>
         </div>
       </div>
-      <p class="hero-scroll"><span aria-hidden="true">↓</span> 从一次真实的科研阅读开始</p>
+      <p class="hero-scroll"><span aria-hidden="true">↓</span> 从一次真实的论文推荐开始</p>
     </section>
 
     <section class="section section-paper" id="story">
       <div class="section-inner">
         <div class="section-heading reveal">
-          <p class="kicker">01 / THE GAP</p>
-          <h2>论文不是找不到，<br>是读完以后<span class="underline">没有下一步。</span></h2>
-          <p class="section-lede">我把自己读论文时最常重复的动作拆开看，发现问题不在“搜得不够多”，而是发现、阅读、记忆是三个互不相连的地方。</p>
+          <p class="kicker">01 / THE RECOMMENDATION GAP</p>
+          <h2>论文不是不够多，<br>是不知道<span class="underline">下一篇读哪篇。</span></h2>
+          <p class="section-lede">我把自己每天找论文的动作拆开看：问题不是“搜不到”，而是 arXiv、热门榜单、收藏夹各说各话。没有一个推荐能按我的课题、阶段和想探索的程度，告诉我下一篇先读什么。</p>
         </div>
         <div class="pain-grid">
           <article class="pain-card reveal">
             <span class="pain-number">01</span>
             <div class="pain-glyph glyph-a" aria-hidden="true">⌕</div>
-            <h3>推荐在聊天里，<br>读完就散</h3>
-            <p>搜索结果是一串回复，课题一换就要重说一遍。离开页面再回来，刚才那批论文和排序已经不见了。</p>
-            <p class="pain-foot">发现 → 没有延续</p>
+            <h3>搜得到很多，<br>却不知道先读哪篇</h3>
+            <p>关键词搜索给你一长串结果，热门榜单是别人的热闹。真正要回答的是：对于我现在这个课题，下一篇值得读哪几篇？</p>
+            <p class="pain-foot">信息 → 没有优先级</p>
           </article>
           <article class="pain-card reveal" data-delay="80">
             <span class="pain-number">02</span>
             <div class="pain-glyph glyph-b" aria-hidden="true">✎</div>
-            <h3>笔记和原文分家，<br>几天后想不起为什么存</h3>
-            <p>“这篇不错”，然后呢？换一种说法找不回，也记不住是哪条线索把你带到了它。</p>
-            <p class="pain-foot">阅读 → 没有留下</p>
+            <h3>只看相关会读窄，<br>追热点又离题</h3>
+            <p>课题相关、社区热门和意外探索本该有不同权重。但大多数 feed 只给我一种排序，要么越读越窄，要么越读越偏。</p>
+            <p class="pain-foot">推荐 → 没有调节旋钮</p>
           </article>
           <article class="pain-card reveal" data-delay="160">
             <span class="pain-number">03</span>
             <div class="pain-glyph glyph-c" aria-hidden="true">⌘</div>
-            <h3>读了二十篇，<br>只有文件夹，没有脉络</h3>
-            <p>问题、证据和一篇篇论文之间的关系，只存在于脑子里。换课题、过几周，连接就断了。</p>
-            <p class="pain-foot">积累 → 没有复利</p>
+            <h3>这篇为什么推给我，<br>过一天就说不清</h3>
+            <p>结果是一次性的，来源和理由也不留。换个课题、过一天再回来，上次读到哪、哪些没读、哪些想继续，全都得重新想。</p>
+            <p class="pain-foot">结果 → 没有延续</p>
           </article>
         </div>
         <div class="pull-quote reveal">
           <span class="quote-mark" aria-hidden="true">“</span>
-          <p>好的科研工具，不是帮你找到更多，<br>而是帮你留下可以继续的下一步。</p>
+          <p>好的推荐不是多给几条链接，<br>而是让「下一篇该读哪篇」<br>变成一个可调、可解释、可继续的选择。</p>
         </div>
       </div>
     </section>
@@ -130,40 +130,40 @@
       <div class="section-inner">
         <div class="section-heading split reveal">
           <div>
-            <p class="kicker">02 / THE LOOP</p>
-            <h2>一条闭环，<br>而不是四个按钮。</h2>
+            <p class="kicker">02 / THE RECOMMENDATION LOOP</p>
+            <h2>一条推荐链，<br>而不是四个按钮。</h2>
           </div>
-          <p class="section-lede">从感兴趣的方向，到一篇论文、一句收获，再到论文之间的关系：每一次点击，都在为下一次使用留下东西。</p>
+          <p class="section-lede">从研究兴趣到三路候选，再从读完的论文回到下一次推荐。读后的记录不是另一件事——它是让推荐不只停在这一轮的「记忆」。</p>
         </div>
         <ol class="loop-rail">
           <li class="loop-step reveal">
             <span class="step-index">01</span>
             <span class="step-icon" aria-hidden="true">◎</span>
             <h3>立题</h3>
-            <p>写下一句研究兴趣。未解决的问题，也会进入之后的检索线索。</p>
+            <p>写下研究兴趣和问题。未解决的问题，会进入之后的推荐检索。</p>
           </li>
           <li class="loop-step reveal" data-delay="70">
             <span class="step-index">02</span>
             <span class="step-icon" aria-hidden="true">✦</span>
-            <h3>三路发现</h3>
-            <p>课题相关、社区热门、意外探索按配比混合；每条推荐都说明来源和理由。</p>
+            <h3>三路推荐</h3>
+            <p>课题相关、社区热门、意外探索按你的配比混合；每条都写明来源和理由。</p>
           </li>
           <li class="loop-step reveal" data-delay="140">
             <span class="step-index">03</span>
             <span class="step-icon" aria-hidden="true">▤</span>
-            <h3>阅读 · 记一句</h3>
-            <p>点进推荐，先看一句摘要简介；写下自己的收获，自动归档为已读。</p>
+            <h3>读一篇 · 记一句</h3>
+            <p>点进推荐，先看一句摘要简介；写下自己的收获，自动归档为已读，也进入阅读历史。</p>
           </li>
           <li class="loop-step reveal" data-delay="210">
             <span class="step-index">04</span>
             <span class="step-icon" aria-hidden="true">⌘</span>
-            <h3>关联 · 看见脉络</h3>
-            <p>把这篇论文和已有文献连起来。关系树和研究问题一起，成为下一次的入口。</p>
+            <h3>关联 · 接回下一轮</h3>
+            <p>把论文和已有文献连起来。未解决的问题会进入下一轮检索，阅读历史会作为探索的参照。</p>
           </li>
         </ol>
         <div class="loop-foot reveal">
           <span class="loop-foot-mark">↳</span>
-          <p>下一次打开 PaperTrail，上次的推荐、读过的笔记和建过的关系都还在。</p>
+          <p>下一篇该读什么，不用每次都从头判断。上次的推荐、读过的笔记和建过的关系都还在。</p>
         </div>
       </div>
     </section>
@@ -172,8 +172,8 @@
       <div class="section-inner">
         <div class="section-heading reveal">
           <p class="kicker">03 / SEE IT MOVE</p>
-          <h2>24 秒，<br>看一条阅读链走完。</h2>
-          <p class="section-lede">从推荐列表点进论文，写下一句收获，再把它和已有文献连起来。录屏为真实运行界面，使用示例数据。</p>
+          <h2>24 秒，<br>看一轮推荐怎么走完。</h2>
+          <p class="section-lede">先看三路配比和推荐理由，再点进论文、写下收获、建立关联。录屏为真实运行界面，使用示例数据。</p>
         </div>
         <figure class="demo-frame reveal">
           <div class="demo-bar">
@@ -198,9 +198,32 @@
         <div class="section-heading split reveal">
           <div>
             <p class="kicker">04 / PRODUCT SURFACE</p>
-            <h2>少一点跳转，<br>多一点记得住。</h2>
+            <h2>先把「读什么」解决，<br>再让「读过」留下。</h2>
           </div>
-          <p class="section-lede">三个页面，共用同一个本地数据库。没有把交互藏在提示词里，界面本身就是产品。</p>
+          <p class="section-lede">论文推荐是主线。三个页面共用同一个本地数据库；读完的东西留下来，下一轮推荐才有上下文。</p>
+        </div>
+
+        <div class="recommend-meter reveal" aria-label="推荐配比示例">
+          <div class="meter-copy">
+            <p class="feature-label">RECOMMENDATION MIX</p>
+            <h3>多个因素，<br>不是一种排序。</h3>
+            <p>推荐会综合研究描述、最多 3 个未解决问题、arXiv 的课题匹配、Hugging Face 的社区热度，以及已读论文与主题的重合度。三类候选按权重分配名额，同批去重。</p>
+          </div>
+          <div class="meter-chart">
+            <div class="meter-row">
+              <span>课题相关</span><strong>6</strong>
+              <i class="meter-track"><b class="meter-fill meter-fill-topic" style="width: 60%"></b></i>
+            </div>
+            <div class="meter-row">
+              <span>社区热门</span><strong>3</strong>
+              <i class="meter-track"><b class="meter-fill meter-fill-trending" style="width: 30%"></b></i>
+            </div>
+            <div class="meter-row">
+              <span>意外探索</span><strong>1</strong>
+              <i class="meter-track"><b class="meter-fill meter-fill-explore" style="width: 10%"></b></i>
+            </div>
+            <p class="meter-note">默认「均衡」6 : 3 : 1 · 还可选专注、探索，或自定义三个数</p>
+          </div>
         </div>
 
         <div class="bento">
@@ -208,9 +231,11 @@
             <div class="feature-copy">
               <p class="feature-label">DISCOVER</p>
               <h3>推荐不是一列链接，<br>是一份有解释的候选集</h3>
-              <p>每条论文标明推荐原因、年份、来源与是否已在文献库；课题相关、社区热门、意外探索可独立调整配比。Hugging Face 的热度只作为社区信号，不冒充学术影响力。</p>
+              <p>这是 PaperTrail 最核心的部分。每条论文标明推荐原因、年份、来源与是否已在文献库；课题相关、社区热门、意外探索可独立调整配比。Hugging Face 的热度只作为社区信号，不冒充学术影响力。</p>
               <ul class="chips">
                 <li>6 : 3 : 1 默认配比</li>
+                <li>未解决问题进入检索</li>
+                <li>已读历史影响探索</li>
                 <li>arXiv 429 不重试</li>
                 <li>来源分组，单源失败也保留其他结果</li>
               </ul>
